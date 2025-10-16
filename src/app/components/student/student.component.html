@@ -1,0 +1,413 @@
+<br>
+<div class="container-fluid" style="width: 80%; margin: 10px auto;">
+    <h2 class="text-center text-info border-bottom curvive-font pb-2">Student <span
+            class="text-light info bg-info py-0 px-2 m-0 rounded-1">information</span></h2>
+            </div>
+            <div class="container-fluid" style="">
+                <div class="row justify-content-center">
+                    <div class="col-md-2 col-12">
+                        <button class="btn btn-warning btn-lg submit" (click)="openAddStudentModal(addStudentModal)">Add student</button>
+                    </div>
+                    <div class="col-md-2 col-12">
+                        <button class="btn btn-warning btn-lg submit" (click)="openAddStudentIntoGradeModal(openAddStudentIntoGradeModal1)">Add student into grade</button>
+                    </div>
+                    <div class="col-md-2 col-12">
+                        <button class="btn btn-warning btn-lg submit" (click)="openCreateGradeModal(openCreateGradeModal1)">Create grade</button>
+                    </div>
+                    <div class="col-md-2 col-12">
+                        <button class="btn btn-warning btn-lg submit" (click)="openCreateTeacherModal(openCreateTeacherModal1)">Create teacher</button>
+                    </div>
+                    <div class="col-md-2 col-12">
+                        <button class="btn btn-warning btn-lg submit" (click)="openCreateHomeworkModal(openCreateHomeworkModal1)">Create homework</button>
+                    </div>
+                </div>
+            </div>
+           
+
+
+
+<br>
+
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-6 my-2 border-right">
+            <div class="py-2" style="display: flex; justify-content: space-between;align-items: center;">
+                <strong>Student List:</strong>
+                <button type="submit" (click)="downloadExcel()" class="mx-1 btn btn-dark">Expoert to Excell</button>
+
+            </div>
+            <table class="table" id="mytable">
+                <thead class="bg-info">
+                    <tr>
+                        <th class="text-light">#</th>
+                        <th class="text-light">Student Name</th>
+                        <th class="text-light">Address</th>
+                        <th class="text-light exclude">Edit</th>
+                        <th class="text-light">Assign Homework</th>
+                        <th>View</th>
+                        <th>
+                            <!-- <mat-menu #appMenu="matMenu">
+                                <button mat-menu-item>Settings</button>
+                                <button mat-menu-item>Help</button>
+                              </mat-menu>
+                              
+                              <button mat-icon-button [matMenuTriggerFor]="appMenu">
+                                <mat-icon>more_vert</mat-icon>
+                              </button> -->
+                              
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let student of students let i = index">
+                        <th>{{ i+1}}.</th>
+                        <td>{{student.name}}</td>
+                        <td>{{student.photo}}</td>
+                        <td class="exclude">
+                            <button type="submit" class="mx-1 btn btn-success"
+                                (click)="edit(student, elinamodal)">Edit</button>
+                            <!-- <button type="submit" class="mx-1 btn btn-danger" (click)="delete(student)"> Delete</button> -->
+
+                        </td>
+                        <td class="exclude">
+                            <button type="submit" class="mx-1 btn btn-success"
+                                (click)="assignHomework(student.id, assignHomeworkModal)">Assign Homework</button>
+                        </td>
+                        <td>
+                            <button class="btn btn-primary" (click)="viewAssignedHomework(student.id, assignedHomeworkModak)">view</button>
+
+                        </td>
+                        <td>
+                            <!-- <button mat-button [matMenuTriggerFor]="menu">Menu</button>
+                            <mat-menu #menu="matMenu">
+                            <button mat-menu-item>Item 1</button>
+                            <button mat-menu-item>Item 2</button>
+                            </mat-menu> -->
+
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+        <div class="col-md-6 my-2">
+            <div class="py-2" style="display: flex; justify-content: space-between;align-items: center;">
+                <strong>Grade List:</strong>
+                <button type="submit" (click)="downloadExcel()" class="mx-1 btn btn-dark">Expoert to Excell</button>
+
+            </div>
+
+            <table class="table" id="mytable">
+                <thead class="bg-info text-light">
+                    <tr>
+                        <th class="text-light" scope="col">#</th>
+                        <th class="text-light" scope="col">Grades Name</th>
+                        <th class="text-light" scope="col">Action</th>
+                        <th class="text-light" scope="col">Assign </th>
+                        <th class="text-light" scope="col">view </th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let g of allgrades let i = index">
+                        <th>{{ i+1}}.</th>
+                        <td>{{ g.grade}}</td>
+                        <td>
+                            <button type="submit" class="mx-1 btn btn-success" (click)="editGrade(g, updateGrade)">Edit</button>
+                            <!-- <button type="submit" class="mx-1 btn btn btn-danger" (click)="deleteGrade(g)">Delete</button> -->
+                        </td>
+                        <td>
+                           <button class="btn btn-primary" (click)="openAssinTeacherModal(assignTeacherModal, g.id)">Assign Teacher Now</button>
+                        </td>
+                        <td>
+                            <button class="btn btn-primary" (click)="findBygid(g.id, assignedTeacherModal)">view</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        <div class="col-md-5 my-2">
+            <div class="py-2" style="display: flex; justify-content: space-between;align-items: center;">
+                <strong>Teacher List:</strong>
+                <button type="submit" (click)="downloadExcel()" class="mx-1 btn btn-dark">Expoert to Excell</button>
+
+            </div>
+
+            <table class="table" id="mytable">
+                <thead class="bg-info text-light">
+                    <tr>
+                        <th class="text-light" scope="col">#</th>
+                        <th class="text-light" scope="col">Teacher Name</th>
+                        <th class="text-light" scope="col">Edit / Delete </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let teacher of allteacher let i = index">
+                        <th>{{ i+1}}.</th>
+                        <td>{{ teacher.name}}</td>
+                        <td>
+                            <button type="submit" class="mx-1 btn btn-success" (click)="editTeacher(teacher, teacherEditModal)"
+                                >Edit</button>
+                            <button type="submit" (click)="deleteTeacher(teacher.id)" class="mx-1 btn btn btn-danger">
+                                Delete</button>
+
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid" style="width: 80%; margin: 10px auto;">
+    <hr style="opacity: 0.05;">
+    <div class="row ">
+        <div class="col-12 my-2">
+            <div class="py-2" style="display: flex; justify-content: space-between;align-items: center;">
+                <strong>Student & Grade List:</strong>
+
+
+            </div>
+
+            <table class="table">
+                <thead class="bg-warning">
+                    <tr>
+                        <th class="text-light">#</th>
+                        <th class="text-light">Student Name</th>
+                        <th class="text-light">Student Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let sg of studentGrades let i = index">
+                        <td class="font-weight-bold">
+                            {{i+1}}
+
+                        </td>
+                        <td>{{sg.student.name}}</td>
+
+                        <td>{{ sg.grade }}</td>
+
+                      
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<ng-template #addStudentModal let-modal>
+    <div class="modal-header">
+        <h5 class="modal-title">Create a Student</h5>
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <form #studentForm="ngForm" class="p-2">
+            <input type="text" [(ngModel)]="student.name" name="name" id="name" #name="ngModel" class="form-control"
+                placeholder="Student name">
+            <input type="date" [(ngModel)]="student.dataOfBirth" name="dateofbirth" id="dataOfBirth"
+                #dataOfBirth="ngModel" class="form-control" placeholder="Date of birth">
+            <input type="text" [(ngModel)]="student.photo" name="photo" id="photo" #photo="ngModel"
+                class="form-control" placeholder="Address">
+            <button type="submit" class="btn btn-warning btn-lg submit" (click)="submit()">Submit Form</button>
+        </form>
+    </div>
+</ng-template>
+
+<ng-template #openAddStudentIntoGradeModal1 let-modal>
+    <strong class="text-info form-heading ">Add student into Grade:</strong>
+    <form #studentForm="ngForm" class="p-2">
+        <label for="exampleFormControlInput1" class="form-label">Select a Student</label>
+        <select class="form-select" aria-label="Default select example" [(ngModel)]="selectedStudents"
+            name="student" id="student" required="">
+            <option *ngFor="let student of students" value="{{student.id}}">{{ student.name }}</option>
+        </select>
+
+
+        <label for="exampleFormControlInput1" class="form-label mt-2">Select a Grade</label>
+
+        <select class="form-select" required="" aria-label="Default select example" [(ngModel)]="selectedGrade" name="grade"
+            id="grade">
+            <option *ngFor="let a of allgrades" value="{{ a.id }}">{{a.grade}}</option>
+        </select>
+
+        <br>
+        <button type="submit" class="btn btn-warning btn-lg submit" [disabled]="studentForm.invalid" (click)="createStudentGrade()">Submit
+            Form</button>
+    </form>
+</ng-template>
+<ng-template #openCreateGradeModal1 let-modal>
+    <strong class="text-info form-heading ">Create a Grade:</strong>
+            <form #GradeForm="ngForm" class="">
+                <input type="text" [(ngModel)]="mygrade.grade" name="grade" id="grade" #grade="ngModel"
+                    class="form-control" placeholder="Enter a grade">
+                <button type="submit" class="btn btn-warning btn-lg submit" (click)="createGrade()"> Submit
+                    Form</button>
+            </form>
+</ng-template>
+<ng-template #openCreateTeacherModal1 let-modal>
+    <strong class="text-info form-heading ">Create a Teacher:</strong>
+                <form #TeacherForm="ngForm" class="">
+                    <input type="text" [(ngModel)]="teacher1.name" name="teacher" id="teacher" #teacher="ngModel"
+                        class="form-control" placeholder="Enter a grade">
+                    <button type="submit" class="btn btn-warning btn-lg submit" (click)="createTeacher()"> Submit
+                        Form</button>
+                </form>
+
+</ng-template>
+<ng-template #openCreateHomeworkModal1 let-modal>
+    <strong class="text-info form-heading ">Create Homework:</strong>
+                <form #TeacherForm="ngForm" class="">
+                    <input type="text" [(ngModel)]="homework1.homework" name="teacher" id="teacher" #teacher="ngModel"
+                        class="form-control" placeholder="Enter a grade">
+                    <button type="submit" class="btn btn-warning btn-lg submit" (click)="createHomework()"> Submit
+                        Form</button>
+                </form>
+
+</ng-template>
+<ng-template #elinamodal let-modal>
+    <h2 class="text-center text-success border-bottom update-text pb-2">Update <span
+            class="text-light update-text-model bg-success py-0 px-2 m-0 rounded-1">student information</span></h2>
+
+
+
+    <form #studentForm="ngForm">
+        <input type="text" type="text" [(ngModel)]="editedStudent.name" name="name" id="name" #name="ngModel"
+            class="form-control" placeholder="Student name">
+        <input type="date" [(ngModel)]="editedStudent.dataOfBirth" name="dateofbirth" id="dataOfBirth"
+            #dataOfBirth="ngModel" class="form-control" placeholder="Student name">
+        <input type="text" [(ngModel)]="editedStudent.photo" name="photo" id="photo" #photo="ngModel"
+            class="form-control" placeholder="Student name">
+        <button type="submit" (click)="update(editedStudent)" class="btn btn-success text-light btn-lg submit">Update
+            Student</button>
+
+    </form>
+</ng-template>
+
+<ng-template #updateGrade let-modal>
+    <h2 class="text-center text-success border-bottom update-text pb-2">Update <span
+            class="text-light update-text-model bg-success py-0 px-2 m-0 rounded-1">Grade Information</span></h2>
+
+    <form #GradeForm="ngForm">
+
+        <input type="text" [(ngModel)]="editedGrade.grade" name="grade" id="grade" #grade="ngModel"
+            class="form-control">
+        <button type="submit" (click)="updateGradebaba(editedGrade)"
+            class="btn btn-success text-light btn-lg submit fw-bold">Update Grade</button>
+
+    </form>
+</ng-template>
+
+<ng-template #teacherEditModal let-modal>
+    <h2 class="text-center text-success border-bottom update-text pb-2">Update Teacher <span
+            class="text-light update-text-model bg-success py-0 px-2 m-0 rounded-1">Teacher Information</span></h2>
+
+    <form #GradeForm="ngForm">
+
+        <input type="text" [(ngModel)]="editedTeacher.name" name="name" id="name" #name="ngModel"
+            class="form-control">
+        <button type="submit" (click)="updateTeacher()"
+            class="btn btn-success text-light btn-lg submit fw-bold">Update Grade</button>
+
+    </form>
+</ng-template>
+
+<ng-template #assignTeacherModal let-modal>
+    <h2 class="text-center text-success border-bottom update-text pb-2">Assign <span
+            class="text-light update-text-model bg-success py-0 px-2 m-0 rounded-1">Teacher</span></h2>
+            
+   <h2>Assign teacher</h2>
+   <select class="form-select" aria-label="Default select example" [(ngModel)]="selectedTeacherId"
+   name="student" id="student">
+   <option *ngFor="let t of allteacher" value="{{t.id}}">{{ t.name }}</option>
+</select>
+
+   <button type="submit" (click)="submitassignTeacherForGrade()"
+   class="btn btn-success text-light btn-lg submit fw-bold">Update Grade</button>
+</ng-template>
+
+<ng-template #assignHomeworkModal let-modal>
+    <h2 class="text-center text-success border-bottom update-text pb-2">Assign <span
+            class="text-light update-text-model bg-success py-0 px-2 m-0 rounded-1">Homework</span></h2>
+            
+   <select class="form-select" aria-label="Default select example" [(ngModel)]="selectedHomework"
+   name="homework" id="homework">
+   <option *ngFor="let h of allHomework" value="{{h.id}}">{{ h.homework }}</option>
+</select>
+<br>
+
+   <button type="submit" (click)="submitassignHomework()"
+   class="btn btn-success text-light btn-lg submit fw-bold">Assign Homework</button>
+</ng-template>
+
+<ng-template #assignedTeacherModal let-modal>
+    <h2 class="text-center text-success border-bottom update-text pb-2">Assigned <span
+            class="text-light update-text-model bg-success py-0 px-2 m-0 rounded-1">Teacher</span></h2>
+ <table class="table">
+    <thead class="bg-secondary">
+        <tr>
+            <th class="text-light">#</th>
+            <th class="text-light">Grade Name</th>
+            <th class="text-light">Assigned Teacher</th>
+            <th class="text-light">Un-Assigned</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let t of assignedTeacher let i = index">
+            <th>{{i+1}}.</th>
+            <td>{{t.grade.grade}}</td>
+            <td>{{t.teacher.name }}</td>
+            <td>
+                <button type="submit" class="mx-1 btn btn-success"  (click)="unassignedTeacher(t.id)">Un-assigned</button>
+            </td>
+         
+        </tr>
+
+    </tbody>
+</table>
+
+</ng-template>
+
+<ng-template #assignedHomeworkModak let-modal>
+    <h2 class="text-center text-success border-bottom update-text pb-2">Assigned <span
+            class="text-light update-text-model bg-success py-0 px-2 m-0 rounded-1">Homework</span></h2>
+            
+ 
+ <table class="table">
+    <thead class="bg-secondary">
+        <tr>
+            <th class="text-light">#</th>
+            <th class="text-light">Student Name</th>
+            <th class="text-light">Assigned Homework</th>
+            <th class="text-light">Un-Assigned Homework</th>
+
+
+
+           
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let t of assignedHomework let i = index">
+            <th>{{i+1}}.</th>
+            <td>{{t.student.name}}</td>
+            <td>{{t.homework.homework }}</td>
+            <td>
+                <button type="submit" class="mx-1 btn btn-success"  (click)="unassignedTeacher(t.id)">Un-assigned Homework</button>
+            </td>
+         
+        </tr>
+
+    </tbody>
+</table>
+
+</ng-template>

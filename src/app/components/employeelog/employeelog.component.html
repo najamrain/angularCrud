@@ -1,0 +1,95 @@
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8 my-2 border-right">
+            <div class="py-2" style="display: flex; justify-content: space-between;align-items: center;">
+                <strong>Student List:</strong>
+                <button type="submit" class="mx-1 btn btn-dark">Expoert to Excell</button>
+
+            </div>
+            <table class="table" id="mytable">
+                <thead class="bg-info">
+                    <tr>
+                        <th class="text-light">#</th>
+                        <th class="text-light">Employee Picture</th>
+                        <th class="text-light">Employee Name</th>
+                        <th class="text-light">Date of birth</th>
+                        <th class="text-light">Country</th>
+                        <th class="text-light">Phone</th>
+                        <th class="text-light">Gender</th>
+                        <th class="text-light">Email</th>
+                        <th class="text-light">Action</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let emp of employees let i = index">
+                        <th>{{ i+1}}.</th>
+                        <td>
+                          <!-- <img *ngIf="emp.employeePicture.imageUri" [src]="'data:image/png;base64,' + emp.employeePicture" /> -->
+
+
+                        </td>
+                        <td>{{emp.employeeName}}</td>
+                        <td>{{emp.employeeDob}}</td>
+                        <td>{{emp.employeeCountry}}</td>
+                        <td>{{emp.employeePhone}}</td>
+                        <td>{{emp.employeeGender}}</td>
+                        <td>{{emp.employeeEmail}}</td>
+                        <td><button class="btn" [ngClass]="emp.paymentMade ? 'btn-secondary' : 'btn-primary'"
+                                [disabled]="emp.paymentMade" (click)="openAddPaymentModal(addpaymentmodal, emp)">
+                                {{emp.paymentMade?'Payment Added':'Add Payment'}}</button></td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <ng-template #addpaymentmodal let-modal>
+                <div class="modal-header">
+                    <h5 class="modal-title">Create a payment</h5>
+                    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form #employeeForm="ngForm" class="p-2">
+
+                        <div class="mb-2">
+                            <label>Employee Name</label>
+
+                            <input type="text" [(ngModel)]="employeePayment.employeeName" name="employeeName"
+                                id="employeeName" #totalAmount="ngModel" class="form-control" placeholder="total amount"
+                                disabled="">
+                        </div>
+                        <div class="mb-2">
+                            <input type="text" [(ngModel)]="employeePayment.totalAmount" name="totalAmount"
+                                id="totalAmount" #totalAmount="ngModel" class="form-control" placeholder="total amount">
+                        </div>
+
+                        <div class="mb-2">
+                            <label>Skill Name</label>
+                            <input type="text" [(ngModel)]="employeePayment.pendingAmount" name="pendingAmount"
+                                id="pendingAmount" #pendingAmount="ngModel" class="form-control"
+                                placeholder="Date of birth">
+                        </div>
+                        <!-- selext dropdown -->
+                        <div class="mb-2">
+                            <select [(ngModel)]="employeePayment.receiver" name="receiver" id="receiver"
+                                #receiver="ngModel" class="form-control">
+                                <option value="" disabled selected>Select Receiver</option>
+                                <option *ngFor="let receiver of allReciever" [ngValue]="receiver">
+                                    {{ receiver.personName }}
+                                </option>
+                            </select>
+
+                        </div>
+                        <!-- selext dropdown -->
+
+
+
+                        <button type="submit" class="btn btn-warning btn-lg submit" (click)="submitPayment()">Submit
+                            Form</button>
+                    </form>
+                </div>
+            </ng-template>
+
+        </div>

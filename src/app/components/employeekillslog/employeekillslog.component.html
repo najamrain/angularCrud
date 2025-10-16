@@ -1,0 +1,111 @@
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-md-8 my-2 border-right">
+      <div class="py-2" style="display: flex; justify-content: space-between;align-items: center;">
+        <strong>Student List:</strong>
+        <button type="submit" class="mx-1 btn btn-dark">Expoert to Excell</button>
+        <button type="submit" class="mx-1 btn btn-dark" (click)="opnaddSkills(openAddSkillMOdal)">Add Skills
+          for Employee</button>
+
+      </div>
+      <table class="table" id="mytable">
+        <thead class="bg-info">
+          <tr>
+            <th class="text-light">#</th>
+            <th class="text-light">Employee Name</th>
+            <th class="text-light">Country</th>
+            <th class="text-light">Employee Skills</th>
+            <th class="text-light">Action</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let emp of employees; let i = index">
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.employee.employeeName }}</td>
+            <td>{{ emp.employee.employeeCountry }}</td>
+            <td>
+              {{emp.skillName}}
+            </td>
+            <td><button class="btn btn-primary btn-sm" (click)="openSkillsUpdateModal(skillsModal, emp)">Update</button>
+            </td>
+          </tr>
+
+
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #skillsModal let-modal>
+      <div class="modal-header">
+        <h5 class="modal-title">Update Skills For Employee</h5>
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form #employeeForm="ngForm" class="p-3 border rounded bg-light">
+
+          <!-- Employee Name -->
+          <div class="mb-3">
+            <label>Employee Name</label>
+            <input type="text" class="form-control" name="employeeName" [(ngModel)]="selectedEmployeeforUpdate"
+              placeholder="Enter employee name" required [disabled]="true" />
+          </div>
+
+          <!-- Skills Section -->
+          <div class="mb-3">
+            <label>Skills</label>
+
+            <div class="d-flex align-items-center mb-2">
+              <input type="text" class="form-control" name="skillName" [(ngModel)]="skillsEmployee.skillName"
+                placeholder="Enter skill" required />
+
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success" (click)="submitFormupdate(selectedEmployee)">Submit Form</button>
+        </form>
+
+
+      </div>
+    </ng-template>
+    <ng-template #openAddSkillMOdal let-modal>
+      <div class="modal-header">
+        <h5 class="modal-title">Add Skills For Employee</h5>
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form #employeeForm="ngForm" class="p-3 border rounded bg-light">
+
+          <!-- Employee Name -->
+          <div class="mb-3">
+            <label>Employee Name</label>
+            <select class="form-select" aria-label="Default select example" (change)="onEmployeeSelect($event)" [(ngModel)]="selectedEmployee"
+              name="employee" id="employee">
+              <option value="">Select Employee</option>
+              <option *ngFor="let emp of allemployees" [ngValue]="emp">{{ emp.employeeName }}</option>
+
+            </select>
+
+          </div>
+
+          <!-- Skills Section -->
+          <div class="mb-3">
+            <label>Skills</label>
+
+            <div class="d-flex align-items-center mb-2">
+              <input type="text" class="form-control" name="skillName" [(ngModel)]="skillsEmployee.skillName"
+                placeholder="Enter skill" required />
+
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success" (click)="submitForm()">Submit Form</button>
+        </form>
+
+
+      </div>
+    </ng-template>

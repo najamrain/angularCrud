@@ -1,0 +1,75 @@
+<br>
+<div class="container-fluid" style="width: 80%; margin: 10px auto;">
+    <h2 class="text-center text-info border-bottom curvive-font pb-2">Employee <span
+            class="text-light info bg-info py-0 px-2 m-0 rounded-1">Management</span></h2>
+
+    <div class="container-fluid" style="">
+        <div class="row">
+            <div class="col-md-3 col-12">
+                <button class="btn btn-success  submit" (click)="openAddEmployeeModal(addEmployeeModal)">Add
+                    Employee</button>
+            </div>
+            <div class="col-md-3 col-12">
+                <button class="btn btn-warning  submit" [routerLink]="['/emplog']">Employee Log</button>
+            </div>
+            <div class="col-md-3 col-12">
+                <button class="btn btn-info  submit" [routerLink]="['/paymentlog']">View All Payments</button>
+            </div>
+            <div class="col-md-3 col-12">
+                <button class="btn btn-info  submit" [routerLink]="['/employeeskillslog']">View All Emplyee
+                    Skills</button>
+            </div>
+
+        </div>
+    </div>
+
+    <ng-template #addEmployeeModal let-modal>
+        <div class="modal-header">
+            <h5 class="modal-title">Create a Employee</h5>
+            <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form #employeeForm="ngForm" class="p-2">
+
+                <div class="mb-2">
+                    <input type="text" [(ngModel)]="employee.employeeName" name="employeeName" id="employeeName"
+                        #employeeName="ngModel" class="form-control" placeholder="Student name">
+                </div>
+
+                <div class="mb-2">
+                    <input type="date" [(ngModel)]="employee.employeeDob" name="dateofbirth" id="dataOfBirth"
+                        #employeeDob="ngModel" class="form-control" placeholder="Date of birth">
+                </div>
+
+                <div class="mb-2">
+                    <input type="text" [(ngModel)]="employee.employeeCountry" placeholder="contry"
+                        name="employeeCountry" id="employeeCountry" #employeeCountry="ngModel" class="form-control">
+                </div>
+
+                <div class="mb-2">
+                    <input type="text" [(ngModel)]="employee.employeeGender" placeholder="gender" name="employeeGender"
+                        id="employeeGender" #employeeGender="ngModel" class="form-control">
+                </div>
+
+                <div class="mb-2">
+                    <input type="text" [(ngModel)]="employee.employeeEmail" placeholder="email" name="employeeEmail"
+                        id="employeeEmail" #employeeEmail="ngModel" class="form-control">
+                </div>
+
+                <div class="mb-2">
+                    <input type="text" [(ngModel)]="employee.employeePhone" placeholder="phone" name="employeePhone"
+                        id="employeePhone" #employeePhone="ngModel" class="form-control">
+                </div>
+
+                <div class="mb-2">
+                    <input type="file" (change)="onFileSelected($event)" accept="image/*" class="form-control" required>
+                </div>
+
+
+                <button type="submit" class="btn btn-warning btn-lg submit" (click)="submit()">Submit Form</button>
+            </form>
+        </div>
+    </ng-template>
+</div>

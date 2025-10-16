@@ -1,0 +1,103 @@
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-md-8 my-2 border-right">
+            <div class="py-2" style="display: flex; justify-content: space-between;align-items: center;">
+                <strong>Student List:</strong>
+                <button type="submit" class="mx-1 btn btn-dark">Expoert to Excell</button>
+
+            </div>
+            <table class="table" id="mytable">
+                <thead class="bg-info">
+                    <tr>
+                        <th class="text-light">Payment Id</th>
+                        <th class="text-light">Employee Id</th>
+                        <th class="text-light">Employee Name</th>
+                        <th class="text-light">Gender</th>
+                        <th class="text-light">Total Amount</th>
+                        <th class="text-light">Pending Amount</th>
+                        <th class="text-light">Received By</th>
+                        <th class="text-light">Action</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let emp of allPER let i = index">
+                        <th>{{emp.paymentId}}.</th>
+                        <td>{{emp.employeeId}}</td>
+                        <td>{{emp.employeeName}}</td>
+                        <td>{{emp.employeeGender}}</td>
+                        <td>{{emp.totalAmount}}</td>
+                        <td>{{emp.pendingAmount}}</td>
+                        <td>{{emp.receiverName}}</td>
+                        <td>
+                            <button class="btn btn-primary" [disabled]="+emp.totalAmount === +emp.pendingAmount"
+                                [ngClass]="{'btn-primary': +emp.totalAmount !== +emp.pendingAmount,'btn-secondary': +emp.totalAmount === +emp.pendingAmount}"
+                                (click)="updatePayment(updatePaymentModal,emp)">{{emp.totalAmount==emp.pendingAmount?'Payment Successfull':'Update Payment'}}</button>
+                        </td>
+
+
+
+                    </tr>
+
+                </tbody>
+            </table>
+
+
+
+        </div>
+
+        <!-- Trigger button -->
+
+        <!-- Modal template -->
+        <ng-template #updatePaymentModal let-modal class="modal-dialog-centered">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Payment</h5>
+                <button type="button" class="btn-close" aria-label="Close"
+                    (click)="modal.dismiss('Cross click')"></button>
+            </div>
+
+            <form [formGroup]="paymentForm" (ngSubmit)="SubmitUpdatedPayment(); modal.close()">
+                <div class="modal-body ">
+
+                    <div class="mb-3">
+                        <label>Employee Name</label>
+                        <input type="text" class="form-control" formControlName="employeeName" placeholder="Total Amount"  [disabled]="true">
+                        <span class="custom-input-field-error text-danger" *ngIf="isInvalid('employeeName')" >
+                            Total Amount is required
+                        </span>
+                        <span class="custom-input-icon"><i class="fa fa-money"></i></span>
+                    </div>
+                    <div class="mb-3">
+                        <label>Total Amount</label>
+                        <input type="number" class="form-control" formControlName="totalAmount"
+                            placeholder="Total Amount">
+                        <span class="custom-input-field-error text-danger" *ngIf="isInvalid('totalAmount')">
+                            Total Amount is required
+                        </span>
+                        <span class="custom-input-icon"><i class="fa fa-money"></i></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Pending Amount</label>
+                        <input type="number" class="form-control" formControlName="pendingAmount"
+                            placeholder="Pending Amount" (input)="validatePendingAmount()" [disabled]="!paymentForm.get('totalAmount')?.value">
+                        <span class="custom-input-field-error text-danger" *ngIf="isInvalid('pendingAmount')">
+                            Total Amount is required
+                        </span>
+
+                        <span class="custom-input-icon"><i class="fa fa-money"></i></span>
+                        <span class="custom-input-field-error text-danger" *ngIf="pendingAmountError">
+                            Pending Amount cannot be greater than Total Amount
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Update</button>
+                    <button type="button" class="btn btn-secondary"
+                        (click)="modal.dismiss('Cancel click')">Cancel</button>
+                </div>
+            </form>
+        </ng-template>
